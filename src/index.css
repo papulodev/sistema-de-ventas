@@ -4,13 +4,26 @@
 @plugin './hero.ts';
 /* Note: You may need to change the path to fit your project structure */
 @source '../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
-@custom-variant dark (&:is(.dark *));
+/* @custom-variant dark (&:is(.dark *)); */
 
 @theme inline {
-  --breakpoint-mobile: 36rem;
-  --breakpoint-tablet: 48rem;
-  --breakpoint-laptop: 62rem;
-  --breakpoint-desktop: 75rem;
+  --breakpoint-mobile: var(--breakpoint-mobile);
+  --breakpoint-tablet: var(--breakpoint-tablet);
+  --breakpoint-laptop: var(--breakpoint-laptop);
+  --breakpoint-desktop: var(--breakpoint-desktop);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-blue-ribbon-50: var(--color-blue-ribbon-50);
+  --color-blue-ribbon-100: var(--color-blue-ribbon-100);
+  --color-blue-ribbon-200: var(--color-blue-ribbon-200);
+  --color-blue-ribbon-300: var(--color-blue-ribbon-300);
+  --color-blue-ribbon-400: var(--color-blue-ribbon-400);
+  --color-blue-ribbon-500: var(--color-blue-ribbon-500);
+  --color-blue-ribbon-600: var(--color-blue-ribbon-600);
+  --color-blue-ribbon-700: var(--color-blue-ribbon-700);
+  --color-blue-ribbon-800: var(--color-blue-ribbon-800);
+  --color-blue-ribbon-900: var(--color-blue-ribbon-900);
+  --color-blue-ribbon-950: var(--color-blue-ribbon-950);
 }
 
 @layer base {
@@ -18,8 +31,36 @@
     font-family: "Poppins", sans-serif;
   }
 
+  body {
+    background-color: var(--color-background);
+  }
+
+  :root {
+    --color-background: oklch(13% 0.028 261.692);
+    --color-foreground: oklch(0.141 0.005 285.823);
+    --breakpoint-mobile: 36rem;
+    --breakpoint-tablet: 48rem;
+    --breakpoint-laptop: 62rem;
+    --breakpoint-desktop: 75rem;
+    --color-blue-ribbon-50: #eef6ff;
+    --color-blue-ribbon-100: #d8eaff;
+    --color-blue-ribbon-200: #badaff;
+    --color-blue-ribbon-300: #8ac4ff;
+    --color-blue-ribbon-400: #53a4ff;
+    --color-blue-ribbon-500: #2b7eff;
+    --color-blue-ribbon-600: #155dfc;
+    --color-blue-ribbon-700: #0d46e8;
+    --color-blue-ribbon-800: #1239bb;
+    --color-blue-ribbon-900: #153693;
+    --color-blue-ribbon-950: #122259;
+  }
+
 }
 
-@layer components {}
+@layer components {
+  .title {
+    @apply font-bold text-3xl;
+  }
+}
 
 @layer utilities {}

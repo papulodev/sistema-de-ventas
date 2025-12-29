@@ -1,7 +1,11 @@
+import { AuthContextProvider } from "./context/AuthContext"
+import MyRoutes from "./routers/MyRoutes"
+
 function App() {
   return (
-    <main className="grid grid-cols-[1fr]">
-    </main>
+    <AuthContextProvider>
+      <MyRoutes />
+    </AuthContextProvider>
   )
 }
 
